@@ -66,10 +66,13 @@ class LinkConfigTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual((destination / "settings.json").resolve(), ROOT / "claude/settings.json")
             self.assertFalse((destination / "skills").is_symlink())
-            for name in ("pr-description", "reportfindings"):
+            expected = ("pr-description", "pr-feedback", "pr-review", "reportfindings")
+            for name in expected:
                 self.assertEqual((destination / "skills" / name).resolve(), ROOT / "agentic_common/skills" / name)
-            for name in ("advisor", "orchestrate", "repo-map"):
-                self.assertFalse((destination / "skills" / name).exists())
+            self.assertEqual(
+                tuple(sorted(path.name for path in (ROOT / "agentic_common/skills").iterdir())),
+                tuple(sorted(expected)),
+            )
             self.assertFalse((Path(home) / ".claude").exists())
 
     def test_claude_config_directory_defaults_to_home(self) -> None:
