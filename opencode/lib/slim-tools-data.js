@@ -7,7 +7,7 @@ export const slimDescriptions = Object.freeze({
   subagent:
     `Delegate a bounded supporting task; keep the user's primary judgment. Fresh sessions see no transcript, so supply the facts, constraints, and expected output.
 
-Choose the role, then the model. Advisor defaults to Astra medium; other roles inherit the parent. Use a model the user names; otherwise omit model unless an override clearly fits: stronger for ambiguous reasoning, cheaper for bounded work with clear checks. Prefer Sol for agentic coding and keep Astra for deep reasoning. Query the catalog only if an ID below fails. On resume, omit model unless asked.
+Choose the role, then the model. Roles inherit the parent model. Use a model the user names; otherwise omit model unless an override clearly fits: stronger for ambiguous reasoning, cheaper for bounded work with clear checks. Prefer Sol for agentic coding and keep Astra for deep reasoning. Query the catalog only if an ID below fails. On resume, omit model unless asked.
 
 Models (cost/code/reasoning/UI, relative 1-10):
 - Luna openai/gpt-6-luna-fast 3/6/6/6
@@ -40,7 +40,7 @@ export const slimParamDescriptions = Object.freeze({
     background: "Return immediately and notify on completion; do not poll (default false)",
   },
   subagent: {
-    agent: "Case-sensitive agent ID: Advisor (hard questions, second opinions), Reviewer (read-only review), or Worker (bounded implementation)",
+    agent: "Case-sensitive agent ID: Reviewer (read-only review) or Worker (bounded implementation)",
     description: "Short task label (3-5 words)",
     prompt: "Bounded instructions and necessary context",
     model: "provider/model or provider/model#variant override",

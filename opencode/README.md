@@ -59,15 +59,13 @@ explicit configuration, not a second time through global `plugins/` discovery.
 
 OpenCode's native `subagent` tool accepts an exact model and optional variant.
 The `slim-tools` description includes a compact cost and capability matrix to
-guide model selection without wrapping the native executor. Advisor declares
-its Astra medium default in its agent configuration.
+guide model selection without wrapping the native executor.
 
 ## Agents, commands, and skills
 
 Profiles carry the on-demand orchestration setup: General remains the primary
-agent, with Worker, Reviewer, and Advisor as bounded subagents. The lifecycle
-and orchestration skills are linked into every
-profile.
+agent, with Worker and Reviewer as bounded subagents. The PR and review
+skills are linked into every profile.
 
 The port uses the ordered `permissions` rules instead of the old V1 `permission`
 map. Tool names also differ (`subagent` replaces `task`, and `shell` replaces
@@ -77,8 +75,8 @@ Reviewer explicitly deny further delegation. Skill IDs are path-derived and
 case-sensitive; the lowercase skill directory names are intentional.
 
 The native `subagent` tool creates a fresh child session and can run in the
-foreground or background. The orchestration skill therefore treats delegation
-as an explicit context/latency cost and keeps cohesive work in the primary
+foreground or background. General therefore treats delegation as an explicit
+context and latency cost and keeps cohesive work in the primary
 session. Skill bodies are loaded on demand rather than injected into the
 initial prompt. Slash-command adapters are intentionally not managed;
 Claude exposes skills as commands directly.

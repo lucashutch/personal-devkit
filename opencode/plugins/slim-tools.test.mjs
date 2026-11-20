@@ -59,7 +59,7 @@ test("adds routing guidance without changing the native delegation schema or exe
   hook(event)
 
   assert.notEqual(event.tools.subagent.description, "Upstream delegation instructions")
-  for (const id of ["Advisor", "Reviewer", "Worker"]) assert.match(event.tools.subagent.input.properties.agent.description, new RegExp(`\\b${id}\\b`))
+  for (const id of ["Reviewer", "Worker"]) assert.match(event.tools.subagent.input.properties.agent.description, new RegExp(`\\b${id}\\b`))
   assert.equal(event.tools.subagent.input.properties.model.type, "string")
   assert.equal(event.tools.subagent.input.properties.effort, undefined)
   const withoutDescriptions = (value) => {
