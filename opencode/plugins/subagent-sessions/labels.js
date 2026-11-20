@@ -10,7 +10,7 @@ export function requestedProfiles(messages) {
       if (input?.sessionID || typeof childID !== "string") continue
       if (typeof input?.model === "string") {
         profiles.set(childID, input.model)
-      } else if (["fast", "standard", "deep", "advisor", "inherit"].includes(input?.model_profile)) {
+      } else if (["fast", "standard", "deep", "inherit"].includes(input?.model_profile)) {
         profiles.set(childID, input.model_profile)
       }
     }
