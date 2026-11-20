@@ -27,8 +27,8 @@
   },
   "animations": true,
   "keybinds": {
-    "input.submit": "ctrl+return,ctrl+s,alt+return",
-    "input.newline": "return,shift+return,ctrl+j"
+    "input.submit": "return",
+    "input.newline": "shift+return,ctrl+j"
   },
   "plugins": [
     "./extensions/limitwatch-quota",
