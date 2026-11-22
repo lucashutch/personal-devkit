@@ -38,6 +38,8 @@
                     "meta/muse-ember-1.0",
                     "github-copilot/gpt-6.2-sol",
                     "github-copilot/gemini-4-neon",
+                    "github-copilot/mai-code-2",
+                    "github-copilot/mai-code-2-flash",
                     "opencode/muse-wonder*"
                 ],
                 "deny": [
