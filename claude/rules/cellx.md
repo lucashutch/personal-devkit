@@ -32,7 +32,14 @@ Create git worktrees under `/home/lucas/0000-work/lib_cellx-wt/`, one directory 
 
 ```sh
 git worktree add /home/lucas/0000-work/lib_cellx-wt/storage_sorted_wt -b feature/storage-sorted-index origin/main
-git -C /home/lucas/0000-work/lib_cellx-wt/storage_sorted_wt submodule update --init --recursive
+M=/home/lucas/0000-work/lib_cellx/.git/modules
+cd /home/lucas/0000-work/lib_cellx-wt/storage_sorted_wt
+git submodule update --init --reference $M/lib/Production lib/Production
+git submodule update --init --reference $M/docs/doxygen/lib/doxygen-awesome-css docs/doxygen/lib/doxygen-awesome-css
 ```
+
+Always pass `--reference`. Without it, each worktree clones its own copy of the `Production` history, about 700 MB. With it, the worktree uses the objects in the main clone and adds about 5 MB. Do not delete or run `git gc --prune` aggressively on the main clone while worktrees depend on it.
+
+Remove a worktree with `git worktree remove` when its task is done.
 
 Do not create worktrees as siblings of the main clone (the older `lib_cellx-<topic>` layout).
