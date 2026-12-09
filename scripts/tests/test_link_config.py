@@ -342,27 +342,6 @@ class LinkConfigTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, message):
                     load_linker().build_plan({"dotfiles"}, manifest)
 
-    def test_herdr_links_repo_config(self) -> None:
-        with tempfile.TemporaryDirectory() as temporary_home:
-            config_home = Path(temporary_home) / ".config"
-            environment = os.environ | {
-                "HOME": temporary_home,
-                "XDG_CONFIG_HOME": str(config_home),
-                "PATH": "/nonexistent",
-            }
-            result = subprocess.run(
-                [sys.executable, str(LINKER), "--herdr"],
-                cwd=ROOT,
-                env=environment,
-                capture_output=True,
-                text=True,
-            )
-
-            self.assertEqual(result.returncode, 0, result.stderr)
-            target = config_home / "herdr" / "config.toml"
-            self.assertTrue(target.is_symlink())
-            self.assertEqual(target.resolve(), ROOT / "herdr" / "config.toml")
-
     def test_opencode_links_surviving_profiles_without_service_files(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_home:
             config_home = Path(temporary_home) / ".config"

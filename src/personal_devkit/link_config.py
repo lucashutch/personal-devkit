@@ -37,7 +37,7 @@ DESKTOP_TEMPLATES = (
     "opencode.desktop.in",
     "ai.opencode.desktop.desktop.in",
 )
-GROUPS = ("opencode", "claude", "herdr", "dotfiles")
+GROUPS = ("opencode", "claude", "herdr-app", "dotfiles")
 
 
 class HelpFormatter(argparse.RawTextHelpFormatter):
@@ -555,13 +555,13 @@ def main(argv: list[str] | None = None) -> int:
     group_help = {
         "opencode": "Link OpenCode config",
         "claude": "Link Claude Code config",
-        "herdr": "Link Herdr config",
+        "herdr-app": "Link herdr-app (hc) config",
         "dotfiles": "Link dotfiles config",
     }
     for short, name in (
         ("-o", "opencode"),
         ("-c", "claude"),
-        (None, "herdr"),
+        (None, "herdr-app"),
         ("-d", "dotfiles"),
     ):
         parser.add_argument(
@@ -573,7 +573,7 @@ def main(argv: list[str] | None = None) -> int:
         "-a",
         "--all",
         action="store_true",
-        help="Select OpenCode, Claude Code, Herdr, and dotfiles config",
+        help="Select OpenCode, Claude Code, herdr-app, and dotfiles config",
     )
     parser.add_argument(
         "--force", action="store_true", help="Replace existing safe objects"
@@ -600,8 +600,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     groups = {
         name
-        for name in ("opencode", "claude", "herdr", "dotfiles")
-        if args.all or getattr(args, name)
+        for name in ("opencode", "claude", "herdr-app", "dotfiles")
+        if args.all or getattr(args, name.replace("-", "_"))
     } or {"opencode"}
     try:
         plan = build_plan(groups, args.manifest)

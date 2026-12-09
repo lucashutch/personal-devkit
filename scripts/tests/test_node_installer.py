@@ -210,7 +210,7 @@ def test_warn_orphaned_node_links_names_broken_global_tools(tmp_path, monkeypatc
     (local_bin / "node").symlink_to(root / "v24.0.0" / "bin" / "node")
     (local_bin / "tokscale").symlink_to(root / "v23.0.0" / "lib" / "node_modules" / "tokscale" / "bin.js")
     (local_bin / "glow").symlink_to(home / "elsewhere" / "glow")
-    kept = local_bin / "herdr"
+    kept = local_bin / "starship"
     kept.write_text("#!/bin/sh\n")
 
     assert node.warn_orphaned_node_links() == ["tokscale"]

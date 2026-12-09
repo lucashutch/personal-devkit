@@ -1,0 +1,995 @@
+{
+  "id": "root",
+  "cloned_from": {
+    "name": "main",
+    "version": "0.1.12"
+  },
+  "type": "row",
+  "options": {
+    "terminal_text": {
+      "kind": "choice",
+      "label": "Terminal text",
+      "description": "The text size of the terminals, in px.",
+      "default": "13",
+      "choices": [
+        {
+          "value": "12",
+          "label": "12 px"
+        },
+        {
+          "value": "13",
+          "label": "13 px"
+        },
+        {
+          "value": "14",
+          "label": "14 px"
+        },
+        {
+          "value": "15",
+          "label": "15 px"
+        },
+        {
+          "value": "16",
+          "label": "16 px"
+        }
+      ],
+      "set": {
+        "12": {
+          "root": {
+            "font_size": 12
+          }
+        },
+        "14": {
+          "root": {
+            "font_size": 14
+          }
+        },
+        "15": {
+          "root": {
+            "font_size": 15
+          }
+        },
+        "16": {
+          "root": {
+            "font_size": 16
+          }
+        }
+      }
+    },
+    "ui_text": {
+      "kind": "choice",
+      "label": "Panel text",
+      "description": "The text size of the tab bar, the machines and agents lists, the right sidebar and the menus, in px.",
+      "default": "13",
+      "choices": [
+        {
+          "value": "11",
+          "label": "11 px"
+        },
+        {
+          "value": "12",
+          "label": "12 px"
+        },
+        {
+          "value": "13",
+          "label": "13 px"
+        },
+        {
+          "value": "14",
+          "label": "14 px"
+        },
+        {
+          "value": "15",
+          "label": "15 px"
+        },
+        {
+          "value": "16",
+          "label": "16 px"
+        }
+      ],
+      "set": {
+        "11": {
+          "tabs": {
+            "size": {
+              "px": 15
+            }
+          },
+          "sidebar": {
+            "size": {
+              "px": 196
+            }
+          }
+        },
+        "12": {
+          "tabs": {
+            "size": {
+              "px": 17
+            }
+          },
+          "sidebar": {
+            "size": {
+              "px": 214
+            }
+          }
+        },
+        "14": {
+          "tabs": {
+            "size": {
+              "px": 19
+            }
+          },
+          "sidebar": {
+            "size": {
+              "px": 250
+            }
+          }
+        },
+        "15": {
+          "tabs": {
+            "size": {
+              "px": 21
+            }
+          },
+          "sidebar": {
+            "size": {
+              "px": 268
+            }
+          }
+        },
+        "16": {
+          "tabs": {
+            "size": {
+              "px": 22
+            }
+          },
+          "sidebar": {
+            "size": {
+              "px": 286
+            }
+          }
+        }
+      }
+    },
+    "density": {
+      "kind": "choice",
+      "label": "Density",
+      "description": "How tall the rows, the lines of text and the padding of the lists and menus are, and how much space surrounds the panes, in percent of the usual.",
+      "default": "100",
+      "choices": [
+        {
+          "value": "100",
+          "label": "Normal"
+        },
+        {
+          "value": "90",
+          "label": "90 %"
+        },
+        {
+          "value": "80",
+          "label": "80 %"
+        },
+        {
+          "value": "70",
+          "label": "70 %"
+        },
+        {
+          "value": "60",
+          "label": "60 %"
+        },
+        {
+          "value": "50",
+          "label": "50 %"
+        }
+      ],
+      "set": {
+        "90": {
+          "main": {
+            "padding": [
+              7.5,
+              0
+            ]
+          },
+          "work-body": {
+            "padding": [
+              2,
+              4
+            ]
+          },
+          "sheet": {
+            "gap": 7
+          }
+        },
+        "80": {
+          "main": {
+            "padding": [
+              7.0,
+              0
+            ]
+          },
+          "work-body": {
+            "padding": [
+              2,
+              3
+            ]
+          },
+          "sheet": {
+            "gap": 6
+          }
+        },
+        "70": {
+          "main": {
+            "padding": [
+              6.0,
+              0
+            ]
+          },
+          "work-body": {
+            "padding": [
+              1,
+              3
+            ]
+          },
+          "sheet": {
+            "gap": 6
+          }
+        },
+        "60": {
+          "main": {
+            "padding": [
+              5.0,
+              0
+            ]
+          },
+          "work-body": {
+            "padding": [
+              1,
+              2
+            ]
+          },
+          "sheet": {
+            "gap": 5
+          }
+        },
+        "50": {
+          "main": {
+            "padding": [
+              4.0,
+              0
+            ]
+          },
+          "work-body": {
+            "padding": [
+              1,
+              2
+            ]
+          },
+          "sheet": {
+            "gap": 4
+          }
+        }
+      }
+    },
+    "look": {
+      "kind": "choice",
+      "label": "Look",
+      "description": "herdr-tui draws the whole window as the Herdr TUI. Herdr draws the window as the official Herdr layout, with the agents list, the spaces list, the right sidebar and the menus of herdr-tui in it.",
+      "default": "tui",
+      "choices": [
+        {
+          "value": "tui",
+          "label": "herdr-tui"
+        },
+        {
+          "value": "herdr",
+          "label": "Herdr"
+        }
+      ],
+      "set": {
+        "herdr": {
+          "root": {
+            "font": null,
+            "ui_font": null,
+            "terminal_padding": [
+              6,
+              18
+            ],
+            "background": "chrome"
+          },
+          "sidebar-top": {
+            "hidden": false
+          },
+          "sidebar-lists": {
+            "divider": {
+              "width": 1,
+              "color": "border"
+            }
+          },
+          "sidebar-footer": {
+            "hidden": true
+          },
+          "sidebar-foot-herdr": {
+            "hidden": false
+          },
+          "tabs": {
+            "size": {
+              "px": 0
+            }
+          },
+          "tabs-herdr": {
+            "hidden": false
+          },
+          "work-body": {
+            "padding": 0
+          },
+          "sheet": {
+            "background": "background",
+            "corners": {
+              "radii": [
+                11,
+                11,
+                11,
+                11
+              ],
+              "outside": "chrome"
+            },
+            "divider": {
+              "width": 1,
+              "color": "border"
+            },
+            "gap": 0
+          },
+          "sheet-right-margin": {
+            "hidden": false
+          },
+          "work-bottom": {
+            "hidden": false
+          },
+          "main": {
+            "padding": 0,
+            "background": "border",
+            "content": {
+              "pane": {
+                "gap": 1,
+                "border": {
+                  "width": 1,
+                  "color": "background"
+                },
+                "focus": {
+                  "width": 1,
+                  "color": "accent"
+                },
+                "focus_lone": false,
+                "veil": 0.15,
+                "header": {
+                  "height": 32,
+                  "reveal": "always",
+                  "program_background": true
+                }
+              }
+            }
+          },
+          "panel": {
+            "background": "background",
+            "padding": [
+              1,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "pane_gaps": {
+      "kind": "choice",
+      "label": "Pane gaps",
+      "description": "Space between split panes, in px.",
+      "default": "look",
+      "choices": [
+        {
+          "value": "look",
+          "label": "With the look"
+        },
+        {
+          "value": "off",
+          "label": "Off"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        },
+        {
+          "value": "8",
+          "label": "8"
+        },
+        {
+          "value": "12",
+          "label": "12"
+        }
+      ],
+      "set": {
+        "off": {
+          "main": {
+            "content": {
+              "pane": {
+                "gap": 1
+              }
+            }
+          }
+        },
+        "4": {
+          "main": {
+            "background": "chrome",
+            "content": {
+              "pane": {
+                "gap": 4,
+                "border": {
+                  "width": 1,
+                  "color": "border"
+                }
+              }
+            }
+          }
+        },
+        "8": {
+          "main": {
+            "background": "chrome",
+            "content": {
+              "pane": {
+                "gap": 8,
+                "border": {
+                  "width": 1,
+                  "color": "border"
+                }
+              }
+            }
+          }
+        },
+        "12": {
+          "main": {
+            "background": "chrome",
+            "content": {
+              "pane": {
+                "gap": 12,
+                "border": {
+                  "width": 1,
+                  "color": "border"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "corners": {
+      "kind": "choice",
+      "label": "Corners",
+      "description": "Square or rounded panes. Rounded, each pane has its own corners.",
+      "default": "look",
+      "choices": [
+        {
+          "value": "look",
+          "label": "With the look"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "round",
+          "label": "Rounded"
+        }
+      ],
+      "set": {
+        "square": {
+          "sheet": {
+            "corners": null
+          },
+          "main": {
+            "content": {
+              "pane": {
+                "corners": null
+              }
+            }
+          }
+        },
+        "round": {
+          "sheet": {
+            "corners": null
+          },
+          "main": {
+            "background": "chrome",
+            "content": {
+              "pane": {
+                "corners": {
+                  "radii": [
+                    11,
+                    11,
+                    11,
+                    11
+                  ],
+                  "outside": "chrome"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "veil": {
+      "kind": "choice",
+      "label": "Fade other panes",
+      "description": "How much the panes you are not in fade.",
+      "default": "look",
+      "choices": [
+        {
+          "value": "look",
+          "label": "With the look"
+        },
+        {
+          "value": "0",
+          "label": "Off"
+        },
+        {
+          "value": "15",
+          "label": "15 %"
+        },
+        {
+          "value": "30",
+          "label": "30 %"
+        },
+        {
+          "value": "45",
+          "label": "45 %"
+        }
+      ],
+      "set": {
+        "0": {
+          "main": {
+            "content": {
+              "pane": {
+                "veil": 0.0
+              }
+            }
+          }
+        },
+        "15": {
+          "main": {
+            "content": {
+              "pane": {
+                "veil": 0.15
+              }
+            }
+          }
+        },
+        "30": {
+          "main": {
+            "content": {
+              "pane": {
+                "veil": 0.3
+              }
+            }
+          }
+        },
+        "45": {
+          "main": {
+            "content": {
+              "pane": {
+                "veil": 0.45
+              }
+            }
+          }
+        }
+      }
+    },
+    "pane_headers": {
+      "kind": "choice",
+      "label": "Pane headers",
+      "description": "A header on each pane with its program, folder and git branch.",
+      "default": "look",
+      "choices": [
+        {
+          "value": "look",
+          "label": "With the look"
+        },
+        {
+          "value": "off",
+          "label": "Off"
+        },
+        {
+          "value": "hover",
+          "label": "On hover"
+        },
+        {
+          "value": "always",
+          "label": "Always"
+        }
+      ],
+      "set": {
+        "off": {
+          "main": {
+            "content": {
+              "pane": {
+                "header": {
+                  "height": 0
+                }
+              }
+            }
+          }
+        },
+        "hover": {
+          "main": {
+            "content": {
+              "pane": {
+                "header": {
+                  "height": 28,
+                  "reveal": "hover"
+                }
+              }
+            }
+          }
+        },
+        "always": {
+          "main": {
+            "content": {
+              "pane": {
+                "header": {
+                  "height": 28,
+                  "reveal": "always"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "space_marks": {
+      "kind": "choice",
+      "label": "Space marks",
+      "description": "How spaces are marked in the spaces list.",
+      "default": "look",
+      "choices": [
+        {
+          "value": "look",
+          "label": "With the look"
+        },
+        {
+          "value": "color",
+          "label": "Color"
+        },
+        {
+          "value": "letter",
+          "label": "Letter"
+        }
+      ]
+    },
+    "helpers": {
+      "kind": "choice",
+      "label": "Helpers",
+      "description": "How the subagents, shells, monitors and workflows of an agent start in the agents list. Your own folds are kept.",
+      "default": "show",
+      "choices": [
+        {
+          "value": "show",
+          "label": "Show"
+        },
+        {
+          "value": "folded",
+          "label": "Folded"
+        }
+      ]
+    },
+    "quiet_spaces": {
+      "kind": "choice",
+      "label": "Quiet spaces",
+      "description": "Whether the cmd-p picker lists the spaces where no agent is running, or folds them into one row that opens them.",
+      "default": "folded",
+      "choices": [
+        {
+          "value": "folded",
+          "label": "Folded"
+        },
+        {
+          "value": "show",
+          "label": "Show"
+        }
+      ]
+    },
+    "sidebar_keys": {
+      "kind": "choice",
+      "label": "Sidebar keys",
+      "description": "Whether cmd-e shows or hides the right sidebar and cmd-shift-e moves the keyboard to it, or the other way round.",
+      "default": "normal",
+      "choices": [
+        {
+          "value": "normal",
+          "label": "cmd-e shows"
+        },
+        {
+          "value": "swapped",
+          "label": "cmd-e focuses"
+        }
+      ]
+    },
+    "sidebar_button": {
+      "kind": "choice",
+      "label": "Sidebar button",
+      "description": "What the button of the left column does in the Herdr look.",
+      "default": "rail",
+      "choices": [
+        {
+          "value": "rail",
+          "label": "Fold to rail"
+        },
+        {
+          "value": "hide",
+          "label": "Hide"
+        }
+      ]
+    }
+  },
+  "children": [
+    {
+      "id": "sidebar",
+      "type": "column",
+      "children": [
+        {
+          "id": "brand",
+          "type": "block",
+          "content": {
+            "mod": "workspace-chrome"
+          },
+          "size": {
+            "px": 46
+          },
+          "hidden": true,
+          "window_drag": true
+        },
+        {
+          "id": "sidebar-top",
+          "type": "block",
+          "content": {
+            "mod": "sheet-side",
+            "props": {
+              "part": "top"
+            }
+          },
+          "size": {
+            "px": 46
+          },
+          "hidden": true,
+          "window_drag": true
+        },
+        {
+          "id": "sidebar-lists",
+          "type": "column",
+          "children": [
+            {
+              "id": "spaces",
+              "type": "block",
+              "content": {
+                "mod": "tui-spaces"
+              },
+              "size": {
+                "weight": 1
+              },
+              "min": 90
+            },
+            {
+              "id": "agents",
+              "type": "block",
+              "content": {
+                "mod": "tui-agents-list"
+              },
+              "size": {
+                "weight": 1
+              },
+              "min": 90
+            }
+          ]
+        },
+        {
+          "id": "sidebar-footer",
+          "type": "block",
+          "content": {
+            "mod": "workspace-chrome",
+            "props": {
+              "footer": true
+            }
+          },
+          "size": {
+            "px": 69
+          }
+        },
+        {
+          "id": "sidebar-foot-herdr",
+          "type": "block",
+          "content": {
+            "mod": "sheet-side",
+            "props": {
+              "part": "foot"
+            }
+          },
+          "size": {
+            "px": 32
+          },
+          "hidden": true
+        }
+      ],
+      "size": {
+        "px": 232
+      },
+      "min": 44,
+      "max": 480,
+      "background": "chrome",
+      "resizable": false
+    },
+    {
+      "id": "work",
+      "type": "column",
+      "children": [
+        {
+          "id": "tabs",
+          "type": "block",
+          "content": {
+            "mod": "tui-tabs"
+          },
+          "size": {
+            "px": 18
+          }
+        },
+        {
+          "id": "tabs-herdr",
+          "type": "block",
+          "content": {
+            "mod": "sheet-tabs"
+          },
+          "size": {
+            "px": 46
+          },
+          "hidden": true,
+          "window_drag": true
+        },
+        {
+          "id": "work-body",
+          "type": "row",
+          "children": [
+            {
+              "id": "sheet-left-margin",
+              "type": "row",
+              "size": {
+                "px": 8
+              },
+              "hidden": true,
+              "children": []
+            },
+            {
+              "id": "sheet",
+              "type": "row",
+              "children": [
+                {
+                  "id": "main",
+                  "type": "block",
+                  "content": {
+                    "tab": "active",
+                    "pane": {
+                      "background": "background",
+                      "border": {
+                        "width": 1,
+                        "color": "border"
+                      },
+                      "focus": {
+                        "width": 1,
+                        "color": "accent"
+                      },
+                      "radius": 0,
+                      "gap": 2,
+                      "lone": true,
+                      "header": {
+                        "content": {
+                          "mod": "sheet-pane"
+                        },
+                        "height": 0
+                      }
+                    }
+                  },
+                  "padding": [
+                    8.5,
+                    0
+                  ]
+                },
+                {
+                  "id": "panel",
+                  "type": "column",
+                  "children": [
+                    {
+                      "id": "panel-body",
+                      "type": "stack",
+                      "children": [
+                        {
+                          "id": "files",
+                          "type": "block",
+                          "content": {
+                            "mod": "files-md",
+                            "props": {
+                              "bare": true
+                            }
+                          }
+                        },
+                        {
+                          "id": "changes",
+                          "type": "block",
+                          "content": {
+                            "mod": "changes",
+                            "props": {
+                              "bare": true
+                            }
+                          }
+                        }
+                      ],
+                      "active": "files"
+                    }
+                  ],
+                  "size": {
+                    "px": 340
+                  },
+                  "min": 240,
+                  "max": 900,
+                  "hidden": true
+                }
+              ],
+              "gap": 8
+            },
+            {
+              "id": "sheet-right-margin",
+              "type": "row",
+              "size": {
+                "px": 8
+              },
+              "hidden": true,
+              "children": []
+            }
+          ],
+          "padding": [
+            2,
+            4
+          ]
+        },
+        {
+          "id": "work-bottom",
+          "type": "row",
+          "size": {
+            "px": 8
+          },
+          "hidden": true,
+          "children": []
+        },
+        {
+          "id": "status",
+          "type": "block",
+          "content": {
+            "mod": "workspace-status"
+          },
+          "size": {
+            "px": 28
+          },
+          "hidden": true
+        }
+      ],
+      "resizable": false
+    }
+  ],
+  "background": "canvas",
+  "theme": "herdr-tui",
+  "font": "MesloLGS NF",
+  "font_size": 13,
+  "ui_font": "MesloLGS NF",
+  "terminal_padding": [
+    2,
+    4
+  ],
+  "divider": {
+    "width": 1,
+    "color": "border"
+  },
+  "terminal_menu": "tui-menu",
+  "preview": "layouts/herdr-tui.svg"
+}

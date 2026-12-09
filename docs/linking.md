@@ -14,7 +14,7 @@ Or create the project environment once, then invoke the script directly:
 uv sync
 pdklink --opencode
 pdklink --claude
-pdklink --herdr
+pdklink --herdr-app
 pdklink --dotfiles
 ```
 

@@ -32,8 +32,7 @@
   },
   "plugins": [
     "./extensions/limitwatch-quota",
-    "./extensions/subagent-sessions",
-    "./herdr-opencode"
+    "./extensions/subagent-sessions"
   ],
   "tabs": {
     "enabled": false,

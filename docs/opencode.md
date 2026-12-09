@@ -101,19 +101,6 @@ Each `set` stops the service, so the next `oc` launch applies the change. `oc pa
 
 Both settings live in `service.json` under the profile config directory. The linker does not manage that file, because it stores the password in plaintext.
 
-## Herdr
-
-Herdr owns its OpenCode and Claude integration files. Install them after linking the repository configuration:
-
-```sh
-herdr integration install opencode
-herdr integration install claude
-```
-
-The generated integration implementations are not tracked here. Herdr can replace them during updates without creating repository changes. `opencode/cli.json` and `claude/settings.json` retain the entries that load the installed integrations.
-
-Tab titles come from the local plugin at `herdr/plugins/auto-title/`. A tab shows the session name of the agent in its first pane. Without an agent, it shows the running program, or the directory name at a prompt. Register it with `herdr plugin link "$PWD/herdr/plugins/auto-title"` and then run `herdr server stop`, which is what starts it. Changes to `auto-title.sh` take effect after another `herdr server stop`.
-
 For plugin compatibility, model profiles, and validation notes, see the [extension compatibility guide](../opencode/README.md).
 
 ## Tokscale history

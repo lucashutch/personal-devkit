@@ -1,0 +1,35 @@
+{
+  "zoom": 1,
+  "sounds": {
+    "enabled": true
+  },
+  "font_ligatures": false,
+  "terminal_rtl": false,
+  "terminal_line_height": 1,
+  "terminal_cell_width": 1,
+  "terminal_scroll_speed": 1,
+  "minimum_contrast": 1,
+  "appearance": "dark",
+  "layouts": {
+    "herdr-tui": {
+      "ui_text": "13",
+      "terminal_text": "12",
+      "density": "90",
+      "look": "herdr",
+      "pane_gaps": "look",
+      "corners": "look"
+    },
+    "herdr-tui-folders": {
+      "helpers": "show",
+      "quiet_spaces": "folded",
+      "look": "herdr",
+      "terminal_text": "12",
+      "ui_text": "12",
+      "density": "90",
+      "pane_headers": "off",
+      "sidebar_button": "rail"
+    }
+  },
+  "telemetry": false,
+  "font": "ComicShannsMono Nerd Font Mono"
+}

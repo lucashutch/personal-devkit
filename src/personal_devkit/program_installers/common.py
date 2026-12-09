@@ -23,7 +23,6 @@ SUPPORTED_TOOLS = (
     "tokscale",
     "ghui",
     "tuig",
-    "herdr",
     "code",
 )
 

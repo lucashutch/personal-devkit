@@ -19,7 +19,6 @@ test("repository-managed local plugins resolve outside the installed autoload di
   ].filter((entry) => entry.startsWith("."))
 
   for (const entry of configured) {
-    if (entry === "./herdr-opencode") continue
     assert.ok(entry.startsWith("./extensions/"), entry)
     const directory = path.resolve(v2, "plugins", entry.slice("./extensions/".length))
     assert.equal(statSync(directory).isDirectory(), true, entry)

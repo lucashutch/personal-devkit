@@ -24,7 +24,6 @@ from .program_installers.fzf import install_fzf
 from .program_installers.ghui import install_ghui
 from .program_installers.glow import install_glow
 from .program_installers.glowm import install_glowm
-from .program_installers.herdr import install_herdr
 from .program_installers.node import install_node, warn_orphaned_node_links
 from .program_installers.opencode import install_opencode
 from .program_installers.opencode_desktop import install_opencode_desktop
@@ -77,7 +76,6 @@ def build_parser() -> argparse.ArgumentParser:
     options.add_argument("--glow", action="store_true", help="Select glow")
     options.add_argument("--glowm", action="store_true", help="Select glowm")
     options.add_argument("--druk", action="store_true", help="Select druk")
-    options.add_argument("--herdr", action="store_true", help="Select Herdr")
     options.add_argument("--vscode", action="store_true", help="Select Visual Studio Code")
     options.add_argument("--wslu", action="store_true", help="Select wslu (WSL only)")
     options.add_argument("--reinstall", action="store_true", help="Do not skip tools that are already available on PATH")
@@ -108,7 +106,6 @@ class Options:
     install_glow: bool = False
     install_glowm: bool = False
     install_druk: bool = False
-    install_herdr: bool = False
     install_vscode: bool = False
     install_wslu: bool = False
 
@@ -126,7 +123,6 @@ class Options:
         self.install_glow = True
         self.install_glowm = True
         self.install_druk = True
-        self.install_herdr = True
         self.install_wslu = True
 
     def select_all_tools(self) -> None:
@@ -193,7 +189,6 @@ def parse_args(argv: list[str]) -> Options | int:
     options.install_glow = options.install_glow or parsed.glow
     options.install_glowm = options.install_glowm or parsed.glowm
     options.install_druk = options.install_druk or parsed.druk
-    options.install_herdr = options.install_herdr or parsed.herdr
     options.install_vscode = options.install_vscode or parsed.vscode
     options.install_wslu = options.install_wslu or parsed.wslu
 
@@ -213,7 +208,6 @@ def parse_args(argv: list[str]) -> Options | int:
         or parsed.glow
         or parsed.glowm
         or parsed.druk
-        or parsed.herdr
         or parsed.vscode
         or parsed.wslu
     )
@@ -295,8 +289,6 @@ def main(argv: list[str] | None = None) -> int:
         run_tool(summary, "glowm", install_glowm, parsed)
     if parsed.install_druk:
         run_npm_tool(summary, "druk", install_druk, parsed, node_ready)
-    if parsed.install_herdr:
-        run_tool(summary, "herdr", install_herdr, parsed)
     if parsed.install_vscode:
         run_tool(summary, "vscode", install_vscode, parsed)
     if parsed.install_wslu:

@@ -56,12 +56,16 @@ groups:
     destinations:
     - $CLAUDE_CONFIG_DIR/CLAUDE.md
 
-  herdr:
-  - source: herdr
+  # herdr-app (hc): keys, settings, and the local layouts, themes, and mods.
+  # Bundled mods and generated *.d.ts type files stay out of the repo.
+  herdr-app:
+  - source: herdr-app
     destinations:
-    - $CONFIG_HOME/herdr
+    - $CONFIG_HOME/herdr-app
     include:
-    - config.toml
+    - "**"
+    exclude:
+    - "**/*.d.ts"
 
   dotfiles:
   - source: dotfiles
