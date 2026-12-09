@@ -35,6 +35,8 @@
                     "meta/muse-spark-1.3",
                     "meta/muse-spark-1.3-contributor",
                     "meta/muse-ember-1.0",
+                    "meta/muse-ember-1.1",
+                    "opencode/muse-ember-1.1-free",
                     "github-copilot/gpt-6.2-sol",
                     "github-copilot/gemini-4-neon",
                     "github-copilot/mai-code-2",
